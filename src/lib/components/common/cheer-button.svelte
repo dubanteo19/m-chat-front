@@ -6,7 +6,8 @@
 		roomId: string;
 	}
 	let { onclick, roomId }: CheerButtonProps = $props();
-	let cheerUrl = $state<string>(getCheerUrl(roomId));
+	/* 	let cheerUrl = $state<string>(getCheerUrl(roomId)); */
+	let cheerUrl = '/cheer.png';
 </script>
 
 <Button

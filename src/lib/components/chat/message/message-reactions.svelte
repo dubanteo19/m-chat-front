@@ -61,7 +61,7 @@
 							<div
 								class="flex items-center gap-2 px-1 py-1 rounded hover:bg-muted transition-colors"
 							>
-								<UserAvatar user={r.sender} />
+								<UserAvatar displayName={r.sender.displayName} avatarUrl={r.sender.avatarUrl} />
 								<UserBadge user={r.sender} />
 							</div>
 						{/each}

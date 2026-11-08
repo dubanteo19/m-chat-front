@@ -69,12 +69,16 @@
 	{#if !isSystem && !message.isMine}
 		<HoverCard.Root openDelay={200} closeDelay={50}>
 			<HoverCard.Trigger>
-				<UserAvatar user={message.sender} />
+				<UserAvatar avatarUrl={message.sender.avatarUrl} displayName={message.sender.displayName} />
 			</HoverCard.Trigger>
 			<HoverCard.Content side="bottom">
 				<div class="flex flex-col gap-2">
 					<div class="flex flex-col items-center gap-2">
-						<UserAvatar class="w-18 h-18" user={message.sender} />
+						<UserAvatar
+							class="w-18 h-18"
+							avatarUrl={message.sender.avatarUrl}
+							displayName={message.sender.displayName}
+						/>
 						<UserBadge user={message.sender} />
 						<span class="text-sm">@{message.sender.username}</span>
 					</div>

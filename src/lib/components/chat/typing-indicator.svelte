@@ -7,17 +7,17 @@
 <div class="h-6 p-2 text-xs text-slate-400 italic flex items-center gap-1">
 	{#if typingUsers.length > 0}
 		{#if typingUsers.length === 1}
-			<UserAvatar user={typingUsers[0]} />
+			<UserAvatar displayName={typingUsers[0].displayName} avatarUrl={typingUsers[0].avatarUrl} />
 			<span class="font-medium text-blue-400">{typingUsers[0].displayName}</span> is typing
 		{:else if typingUsers.length === 2}
-			<UserAvatar user={typingUsers[0]} />
+			<UserAvatar displayName={typingUsers[0].displayName} avatarUrl={typingUsers[0].avatarUrl} />
 			<span class="font-medium text-blue-400">{typingUsers[0].displayName}</span>
-			<UserAvatar user={typingUsers[1]} />
+			<UserAvatar displayName={typingUsers[1].displayName} avatarUrl={typingUsers[1].avatarUrl} />
 			<span class="font-medium text-blue-400">{typingUsers[1].displayName}</span> are typing
 		{:else if typingUsers.length > 2}
-			<UserAvatar user={typingUsers[0]} />
+			<UserAvatar displayName={typingUsers[0].displayName} avatarUrl={typingUsers[0].avatarUrl} />
 			<span class="font-medium text-blue-400">{typingUsers[0].displayName}</span>,
-			<UserAvatar user={typingUsers[1]} />
+			<UserAvatar displayName={typingUsers[1].displayName} avatarUrl={typingUsers[1].avatarUrl} />
 			<span class="font-medium text-blue-400">{typingUsers[1].displayName}</span>,
 			<span class="font-medium text-blue-400">{typingUsers.length - 2} others</span> are typing
 		{/if}

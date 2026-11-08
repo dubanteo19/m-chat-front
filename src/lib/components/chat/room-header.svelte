@@ -63,7 +63,7 @@
 				<HoverCard.Root openDelay={200} closeDelay={50}>
 					<HoverCard.Trigger>
 						<div class="relative">
-							<UserAvatar {user} />
+							<UserAvatar displayName={user.displayName} avatarUrl={user.avatarUrl} />
 							<span
 								class="absolute size-2 bottom-0 right-0 bg-green-500 rounded ring-2 ring-white z-10"
 							></span>

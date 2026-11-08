@@ -1,16 +1,15 @@
 <script lang="ts">
-	import type { UserInfo } from '$lib/types/user';
-	import { resolve } from '$app/paths';
 	type Props = {
-		user: UserInfo;
 		class?: string;
+		displayName: string;
+		avatarUrl: string | null;
 	};
-	let { user, class: className = '' }: Props = $props();
+	let { displayName, avatarUrl, class: className = '' }: Props = $props();
 
 	let imageFailed = $state(false);
 
 	const initials = $derived.by(() => {
-		return user.displayName
+		return displayName
 			.trim()
 			.split(/\s+/)
 			.slice(0, 2)
@@ -20,16 +19,13 @@
 	});
 </script>
 
-<a
-	href={resolve(`/profile/${user.username}`)}
-	target="_blank"
-	referrerpolicy="no-referrer"
+<div
 	class="shrink-0 size-8 rounded-full overflow-hidden select-none block hover:opacity-90 transition-opacity hover:no-underline! {className}"
 >
-	{#if user.avatarUrl && !imageFailed}
+	{#if avatarUrl && !imageFailed}
 		<img
-			src={user.avatarUrl}
-			alt={user.displayName}
+			src={avatarUrl}
+			alt={displayName}
 			class="w-full h-full object-cover"
 			onerror={() => (imageFailed = true)}
 		/>
@@ -38,4 +34,4 @@
 			{initials}
 		</div>
 	{/if}
-</a>
+</div>

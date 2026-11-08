@@ -19,6 +19,7 @@
 	import { presenceService } from '$lib/api/presence-service';
 	import { titleNotification } from '$lib/services/title-notification-service.svelte';
 	import { faviconNotification } from '$lib/services/favicon-notification.service';
+	import UserAvatar from '../common/user-avatar.svelte';
 
 	let { sidebarOpen = $bindable(), roomId } = $props();
 	let isOpenRoomDialog = $state(false);
@@ -56,8 +57,9 @@
 	onMount(() => {
 		return userEventService.subscribe(UserEvent.ROOM_UNREAD_UPDATED, (payload) => {
 			rooms = rooms.map((room) =>
-				(room.id === payload.roomId && payload.roomId != roomId) ? { ...room, unreadCount: room.unreadCount + 1 } : room
-
+				room.id === payload.roomId && payload.roomId != roomId
+					? { ...room, unreadCount: room.unreadCount + 1 }
+					: room
 			);
 			faviconNotification.start();
 			titleNotification.notify();
@@ -133,11 +135,13 @@
 						>
 							{#if room.type == RoomType.DM}
 								<div class="relative">
-									<img
-										src={room.peerAvatarUrl}
-										alt={room.peerDisplayName}
-										class="size-6 rounded-full mr-2"
-									/>
+									{#if room.peerDisplayName}
+										<UserAvatar
+											class="size-6  mr-2"
+											avatarUrl={room.peerAvatarUrl || ''}
+											displayName={room.peerDisplayName}
+										/>
+									{/if}
 									{#if room.online}
 										<span
 											class="absolute size-2 bottom-0 right-1 bg-green-500 rounded ring-2 ring-white z-10"

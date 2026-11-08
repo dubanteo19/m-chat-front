@@ -9,7 +9,7 @@ export default defineConfig(({ mode }) => {
 		server: {
 			host: '0.0.0.0',
 			port: 5173,
-			allowedHosts: ['chat.dbt19.site', 'mchat.dbt19.site'],
+			allowedHosts: ['chat.dbt19.site'],
 			proxy: {
 				'/api': {
 					target: env.PUBLIC_BASE_URL,
@@ -21,9 +21,7 @@ export default defineConfig(({ mode }) => {
 		ssr: {
 			noExternal: ['@tanstack/svelte-query']
 		},
-		plugins: [
-			tailwindcss(),
-			sveltekit()
-		]
+		plugins: [tailwindcss(), sveltekit()]
 	};
 });
+

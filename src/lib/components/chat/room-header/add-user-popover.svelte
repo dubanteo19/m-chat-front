@@ -94,7 +94,7 @@
 				<ul class="space-y-1">
 					{#each userQuery.data ?? [] as user (user.username)}
 						<li class="flex items-center gap-3 rounded-2xl p-2 hover:bg-muted/60">
-							<UserAvatar {user} />
+							<UserAvatar displayName={user.displayName} avatarUrl={user.avatarUrl} />
 							<div class="min-w-0 flex-1">
 								<p class="truncate text-sm font-medium" title={user.displayName}>
 									{user.displayName}

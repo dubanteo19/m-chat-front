@@ -144,7 +144,10 @@
 					{#each filteredMembers as member (member.user.username)}
 						<li class="flex items-center gap-3 rounded-2xl p-2 transition-colors hover:bg-muted/60">
 							<div class="relative shrink-0">
-								<UserAvatar user={member.user} />
+								<UserAvatar
+									displayName={member.user.displayName}
+									avatarUrl={member.user.avatarUrl}
+								/>
 								{#if onlineNames.has(member.user.username)}<span
 										class="absolute right-0 bottom-0 size-2.5 rounded-full bg-emerald-500 ring-2 ring-popover"
 										title="Online"><span class="sr-only">Online</span></span

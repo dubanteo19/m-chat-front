@@ -8,7 +8,7 @@
 	import { Spinner } from '$lib/components/ui/spinner';
 	import { useUserStickersQuery } from '$lib/queries/use-user-sticker';
 	import { type StickerPackage } from '$lib/types/sticker';
-	import { ArrowLeftIcon, HouseIcon, Plus } from '@lucide/svelte';
+	import { ArrowLeftIcon, Plus } from '@lucide/svelte';
 	import { toast } from 'svelte-sonner';
 	const { query, upsertStickerPackage, deletePackage } = useUserStickersQuery();
 	const { data: packs = [], isLoading } = $derived(query);
